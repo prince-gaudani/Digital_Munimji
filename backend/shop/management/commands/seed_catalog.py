@@ -1,0 +1,301 @@
+from django.core.management.base import BaseCommand
+from shop.models import MasterCatalog
+
+CATALOG_ITEMS = [
+    {
+        'barcode': '8901262010016',
+        'gujarati_name': 'અમૂલ ગોલ્ડ દૂધ (500 ml)',
+        'english_name': 'Amul Gold Milk 500ml',
+        'category': 'Dairy',
+        'image_url': '',
+        'shelf_life_days': 2,
+        'base_daily_safe_qty': 25.0,
+    },
+    {
+        'barcode': '8901262010023',
+        'gujarati_name': 'અમૂલ તાઝા દૂધ (500 ml)',
+        'english_name': 'Amul Taaza Milk 500ml',
+        'category': 'Dairy',
+        'image_url': '',
+        'shelf_life_days': 2,
+        'base_daily_safe_qty': 20.0,
+    },
+    {
+        'barcode': '8901262010030',
+        'gujarati_name': 'અમૂલ મસ્તી દહીં (400 g)',
+        'english_name': 'Amul Masti Dahi 400g',
+        'category': 'Dairy',
+        'image_url': '',
+        'shelf_life_days': 5,
+        'base_daily_safe_qty': 10.0,
+    },
+    {
+        'barcode': '8901262010047',
+        'gujarati_name': 'અમૂલ માખણ (100 g)',
+        'english_name': 'Amul Butter 100g',
+        'category': 'Dairy',
+        'image_url': '',
+        'shelf_life_days': 180,
+        'base_daily_safe_qty': 5.0,
+    },
+    {
+        'barcode': '8901262010054',
+        'gujarati_name': 'અમૂલ છાશ (500 ml)',
+        'english_name': 'Amul Chaas 500ml',
+        'category': 'Dairy',
+        'image_url': '',
+        'shelf_life_days': 2,
+        'base_daily_safe_qty': 18.0,
+    },
+    {
+        'barcode': '8906010500016',
+        'gujarati_name': 'બાલાજી વેફર્સ (સાલ્ટેડ)',
+        'english_name': 'Balaji Simply Salted Wafers',
+        'category': 'Snacks',
+        'image_url': '',
+        'shelf_life_days': 120,
+        'base_daily_safe_qty': 18.0,
+    },
+    {
+        'barcode': '8906010500023',
+        'gujarati_name': 'બાલાજી મસાલા મસ્તી વેફર્સ',
+        'english_name': 'Balaji Masala Masti Wafers',
+        'category': 'Snacks',
+        'image_url': '',
+        'shelf_life_days': 120,
+        'base_daily_safe_qty': 15.0,
+    },
+    {
+        'barcode': '8906010500030',
+        'gujarati_name': 'બાલાજી રતલામી સેવ',
+        'english_name': 'Balaji Ratlami Sev',
+        'category': 'Snacks',
+        'image_url': '',
+        'shelf_life_days': 120,
+        'base_daily_safe_qty': 12.0,
+    },
+    {
+        'barcode': '8906015000016',
+        'gujarati_name': 'ગોપાલ ગાંઠિયા (200 g)',
+        'english_name': 'Gopal Gathiya 200g',
+        'category': 'Snacks',
+        'image_url': '',
+        'shelf_life_days': 90,
+        'base_daily_safe_qty': 8.0,
+    },
+    {
+        'barcode': '8906009870011',
+        'gujarati_name': 'તિરુપતિ કપાસિયા તેલ (1 L)',
+        'english_name': 'Tirupati Cottonseed Oil 1L',
+        'category': 'Oils & Ghee',
+        'image_url': '',
+        'shelf_life_days': 270,
+        'base_daily_safe_qty': 4.0,
+    },
+    {
+        'barcode': '8906007280010',
+        'gujarati_name': 'ફોર્ચ્યુન સનફ્લાવર તેલ (1 L)',
+        'english_name': 'Fortune Sunlite Sunflower Oil 1L',
+        'category': 'Oils & Ghee',
+        'image_url': '',
+        'shelf_life_days': 270,
+        'base_daily_safe_qty': 3.5,
+    },
+    {
+        'barcode': '8906012340014',
+        'gujarati_name': 'ગુલાબ સીંગતેલ (1 L)',
+        'english_name': 'Gulab Groundnut Oil 1L',
+        'category': 'Oils & Ghee',
+        'image_url': '',
+        'shelf_life_days': 270,
+        'base_daily_safe_qty': 3.0,
+    },
+    {
+        'barcode': '8901262010061',
+        'gujarati_name': 'અમૂલ શુદ્ધ ઘી (500 ml)',
+        'english_name': 'Amul Pure Ghee 500ml',
+        'category': 'Oils & Ghee',
+        'image_url': '',
+        'shelf_life_days': 270,
+        'base_daily_safe_qty': 2.0,
+    },
+    {
+        'barcode': '8901719110016',
+        'gujarati_name': 'ટાટા મીઠું (1 kg)',
+        'english_name': 'Tata Salt 1kg',
+        'category': 'Spices & Salt',
+        'image_url': '',
+        'shelf_life_days': 730,
+        'base_daily_safe_qty': 8.0,
+    },
+    {
+        'barcode': '8901786101016',
+        'gujarati_name': 'એવરેસ્ટ ગરમ મસાલો (100 g)',
+        'english_name': 'Everest Garam Masala 100g',
+        'category': 'Spices & Salt',
+        'image_url': '',
+        'shelf_life_days': 365,
+        'base_daily_safe_qty': 3.0,
+    },
+    {
+        'barcode': '8906004560016',
+        'gujarati_name': 'રામદેવ કાશ્મીરી મરચું (200 g)',
+        'english_name': 'Ramdev Kashmiri Chilli Powder 200g',
+        'category': 'Spices & Salt',
+        'image_url': '',
+        'shelf_life_days': 365,
+        'base_daily_safe_qty': 2.5,
+    },
+    {
+        'barcode': '8901719125010',
+        'gujarati_name': 'પારલે-જી બિસ્કિટ',
+        'english_name': 'Parle-G Gold Biscuits',
+        'category': 'Biscuits & Bakery',
+        'image_url': '',
+        'shelf_life_days': 180,
+        'base_daily_safe_qty': 22.0,
+    },
+    {
+        'barcode': '8901063093010',
+        'gujarati_name': 'બ્રિટાનિયા મેરી ગોલ્ડ',
+        'english_name': 'Britannia Marie Gold',
+        'category': 'Biscuits & Bakery',
+        'image_url': '',
+        'shelf_life_days': 180,
+        'base_daily_safe_qty': 10.0,
+    },
+    {
+        'barcode': '8901063014015',
+        'gujarati_name': 'બ્રિટાનિયા ગુડ ડે બિસ્કિટ',
+        'english_name': 'Britannia Good Day Butter',
+        'category': 'Biscuits & Bakery',
+        'image_url': '',
+        'shelf_life_days': 180,
+        'base_daily_safe_qty': 12.0,
+    },
+    {
+        'barcode': None,
+        'gujarati_name': 'તાજા પાઉં પેકેટ (6 નંગ)',
+        'english_name': 'Fresh Pav Packet (6 pcs)',
+        'category': 'Biscuits & Bakery',
+        'image_url': '',
+        'shelf_life_days': 3,
+        'base_daily_safe_qty': 10.0,
+    },
+    {
+        'barcode': '8901715100011',
+        'gujarati_name': 'વાઘ બકરી ચા (250 g)',
+        'english_name': 'Wagh Bakri Tea 250g',
+        'category': 'Tea & Beverages',
+        'image_url': '',
+        'shelf_life_days': 365,
+        'base_daily_safe_qty': 5.0,
+    },
+    {
+        'barcode': '8901052010011',
+        'gujarati_name': 'ટાટા ટી ગોલ્ડ (250 g)',
+        'english_name': 'Tata Tea Gold 250g',
+        'category': 'Tea & Beverages',
+        'image_url': '',
+        'shelf_life_days': 365,
+        'base_daily_safe_qty': 3.5,
+    },
+    {
+        'barcode': '8901058850017',
+        'gujarati_name': 'નેસ્કેફે કોફી પાઉચ',
+        'english_name': 'Nescafe Classic Sachet',
+        'category': 'Tea & Beverages',
+        'image_url': '',
+        'shelf_life_days': 365,
+        'base_daily_safe_qty': 12.0,
+    },
+    {
+        'barcode': '8901725120016',
+        'gujarati_name': 'આશીર્વાદ ઘઉંનો લોટ (5 kg)',
+        'english_name': 'Aashirvaad Atta 5kg',
+        'category': 'Grains & Staples',
+        'image_url': '',
+        'shelf_life_days': 90,
+        'base_daily_safe_qty': 2.5,
+    },
+    {
+        'barcode': '8901537010018',
+        'gujarati_name': 'દાવત બાસમતી ચોખા (1 kg)',
+        'english_name': 'Daawat Rozana Basmati Rice 1kg',
+        'category': 'Grains & Staples',
+        'image_url': '',
+        'shelf_life_days': 365,
+        'base_daily_safe_qty': 3.0,
+    },
+    {
+        'barcode': None,
+        'gujarati_name': 'છૂટક ખાંડ (1 kg)',
+        'english_name': 'Loose Sugar (Khand) 1kg',
+        'category': 'Grains & Staples',
+        'image_url': '',
+        'shelf_life_days': 730,
+        'base_daily_safe_qty': 8.0,
+    },
+    {
+        'barcode': None,
+        'gujarati_name': 'તુવેર દાળ (1 kg)',
+        'english_name': 'Toor Dal (Tuver Dal) 1kg',
+        'category': 'Grains & Staples',
+        'image_url': '',
+        'shelf_life_days': 180,
+        'base_daily_safe_qty': 4.0,
+    },
+    {
+        'barcode': '8901058000290',
+        'gujarati_name': 'મેગી મસાલા નૂડલ્સ',
+        'english_name': 'Maggi 2-Minute Masala Noodles',
+        'category': 'Instant Food',
+        'image_url': '',
+        'shelf_life_days': 270,
+        'base_daily_safe_qty': 16.0,
+    },
+    {
+        'barcode': '8901030701016',
+        'gujarati_name': 'સર્ફ એક્સેલ પાવડર (500 g)',
+        'english_name': 'Surf Excel Easy Wash 500g',
+        'category': 'Home & Personal Care',
+        'image_url': '',
+        'shelf_life_days': 730,
+        'base_daily_safe_qty': 4.0,
+    },
+    {
+        'barcode': '8901030601019',
+        'gujarati_name': 'લાઇફબોય સાબુ',
+        'english_name': 'Lifebuoy Total Soap',
+        'category': 'Home & Personal Care',
+        'image_url': '',
+        'shelf_life_days': 730,
+        'base_daily_safe_qty': 7.0,
+    },
+]
+
+
+class Command(BaseCommand):
+    help = 'Seed MasterCatalog with 30 realistic Indian/Gujarati grocery items.'
+
+    def handle(self, *args, **options):
+        created_count = 0
+        updated_count = 0
+
+        for item in CATALOG_ITEMS:
+            _, created = MasterCatalog.objects.update_or_create(
+                english_name=item['english_name'],
+                defaults=item,
+            )
+            if created:
+                created_count += 1
+            else:
+                updated_count += 1
+
+        total = MasterCatalog.objects.count()
+        self.stdout.write(
+            self.style.SUCCESS(
+                f"Seeded MasterCatalog successfully: {created_count} created, "
+                f"{updated_count} updated (total items: {total})."
+            )
+        )

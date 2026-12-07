@@ -1,0 +1,185 @@
+{
+  "intents": [
+    {
+      "tag": "INTENT_PROFIT",
+      "description": "Daily and monthly revenue, bills, and net profit summary",
+      "keywords": [
+        "નફો",
+        "આજનો નફો",
+        "મહિનાનો નફો",
+        "કમાણી",
+        "હિસાબ",
+        "વેચાણ",
+        "આવક",
+        "કેટલો નફો",
+        "બિલ કેટલા",
+        "nafo",
+        "aajno nafo",
+        "mahina no nafo",
+        "hisab",
+        "hisaab",
+        "kamani",
+        "vechan",
+        "aavak",
+        "profit",
+        "revenue",
+        "sales",
+        "earning",
+        "today profit"
+      ]
+    },
+    {
+      "tag": "INTENT_EXPIRY",
+      "description": "Items expiring within 5 days, already expired, or out of stock",
+      "keywords": [
+        "એક્સપાયર",
+        "ખરાબ",
+        "બગડવા",
+        "સડવા",
+        "સ્ટોક ખાલી",
+        "ઓછો સ્ટોક",
+        "માલ પૂરો",
+        "એલર્ટ",
+        "તારીખ નજીક",
+        "expire",
+        "expiry",
+        "expired",
+        "kharab",
+        "bagadi",
+        "bagadva",
+        "khali",
+        "stock khali",
+        "puro",
+        "khatam",
+        "alert",
+        "out of stock",
+        "low stock"
+      ]
+    },
+    {
+      "tag": "INTENT_PREDICT",
+      "description": "N-day demand forecast and order recommendation for a product",
+      "keywords": [
+        "મંગાવું",
+        "મંગાવવું",
+        "ઓર્ડર",
+        "અંદાજ",
+        "કેટલું મંગાવું",
+        "કેટલો માલ",
+        "ડિમાન્ડ",
+        "દિવસ માટે",
+        "સ્ટોક અંદાજ",
+        "mangavu",
+        "mangavvu",
+        "order",
+        "andaj",
+        "andaaj",
+        "ketlu mangavu",
+        "ketlo maal",
+        "divas mate",
+        "predict",
+        "prediction",
+        "forecast",
+        "demand"
+      ]
+    },
+    {
+      "tag": "INTENT_SUPPLIER",
+      "description": "Pending supplier balances and khata dues",
+      "keywords": [
+        "બાકી",
+        "ખાતા",
+        "ખાતું",
+        "સપ્લાયર",
+        "વેપારી",
+        "ઉધાર",
+        "દેવું",
+        "ચૂકવવાના",
+        "પેમેન્ટ",
+        "baki",
+        "baaki",
+        "khata",
+        "khaata",
+        "supplier",
+        "vepari",
+        "vyapari",
+        "udhar",
+        "udhaar",
+        "devu",
+        "chukavvana",
+        "pending",
+        "balance",
+        "payment",
+        "dues"
+      ]
+    },
+    {
+      "tag": "INTENT_GUIDE",
+      "description": "Interactive app tutorial and UI spotlight step IDs",
+      "keywords": [
+        "શીખો",
+        "શીખવાડો",
+        "મદદ",
+        "એન્ટ્રી",
+        "કેવી રીતે",
+        "ટ્યુટોરિયલ",
+        "બતાવો",
+        "શું કરવું",
+        "sikho",
+        "shikhvo",
+        "shikhvado",
+        "madad",
+        "entry",
+        "kevi rite",
+        "kaise",
+        "help",
+        "guide",
+        "tutorial",
+        "how to",
+        "spotlight"
+      ]
+    }
+  ],
+  "spotlight_steps": [
+    {
+      "step": 1,
+      "target_id": "nav-quick-sell",
+      "topic": "sell",
+      "title": "ઝડપી બિલિંગ (Quick Sell)",
+      "instruction": "ગ્રાહકનું બિલ બનાવવા 'ઝડપી બિલ' પર ક્લિક કરો, આઇટમ પર +1 દબાવો અથવા બારકોડ સ્કેન કરો.",
+      "route": "/sell"
+    },
+    {
+      "step": 2,
+      "target_id": "nav-add-purchase",
+      "topic": "purchase",
+      "title": "નવો સ્ટોક ઉમેરો (Purchase Entry)",
+      "instruction": "નવો માલ આવે ત્યારે 'માલ ઉમેરો' માં જઈ વેપારી, જથ્થો, ખરીદ ભાવ અને એક્સપાયરી તારીખ નાખો.",
+      "route": "/purchase"
+    },
+    {
+      "step": 3,
+      "target_id": "nav-predict",
+      "topic": "predict",
+      "title": "અંદાજ અને ઓર્ડર (Demand Predict)",
+      "instruction": "આગામી દિવસો માટે કેટલો માલ મંગાવવો તે જાણવા 'અંદાજ' પેજ પર દિવસોનું સ્લાઇડર ફેરવો.",
+      "route": "/predict"
+    },
+    {
+      "step": 4,
+      "target_id": "nav-suppliers",
+      "topic": "supplier",
+      "title": "વેપારી ખાતા (Suppliers)",
+      "instruction": "વેપારીઓના બાકી પૈસા જોવા, ચૂકવણી નોંધવા અને WhatsApp પર ઓર્ડર મોકલવા 'વેપારી' કાર્ડ ખોલો.",
+      "route": "/suppliers"
+    },
+    {
+      "step": 5,
+      "target_id": "btn-munimji-assistant",
+      "topic": "assistant",
+      "title": "ડિજિટલ મુનીમજી સહાયક",
+      "instruction": "નફો, એક્સપાયરી, બાકી ખાતા કે ઓર્ડર વિશે બોલીને કે લખીને પૂછવા મુનીમજી બટન દબાવો.",
+      "route": "/"
+    }
+  ]
+}
